@@ -4,31 +4,148 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>VIRA — Прогноз портфеля</title>
+  <title>VIRA — Санитар портфеля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="site-header">
+
+  <!-- Экран входа и регистрации (Auth Gate) -->
+  <section id="auth-gate" class="auth-gate" aria-labelledby="auth-title">
+    <div class="auth-shell">
+      <div class="auth-showcase">
+        <div class="auth-hero-brand">
+          <span class="brand-mark auth-hero-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <strong class="auth-hero-name">VIRA</strong>
+        </div>
+        <p class="auth-hero-slogan">Санитар вашего портфеля.<br>Чистый сигнал вместо рыночного шума.</p>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card card">
+          <div class="auth-brand">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div>
+              <strong class="auth-logo">VIRA</strong>
+              <span class="auth-subtitle">Санитар портфеля, Т-Инвестиции</span>
+            </div>
+          </div>
+
+          <h1 id="auth-title" class="auth-heading sr-only">Вход в VIRA</h1>
+
+          <div class="segmented auth-tabs" role="tablist" aria-label="Режим авторизации">
+            <button type="button" role="tab" id="tab-login" data-auth-mode="login" aria-selected="true" aria-pressed="true">Вход</button>
+            <button type="button" role="tab" id="tab-register" data-auth-mode="register" aria-selected="false" aria-pressed="false">Регистрация</button>
+          </div>
+
+          <div id="auth-error" class="auth-error" role="alert" hidden></div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <label class="auth-field">
+              <span>Логин или e-mail</span>
+              <input type="text" id="login-identity" name="identity" autocomplete="username" placeholder="investor@tbank.ru" required>
+            </label>
+            <label class="auth-field">
+              <span>Пароль</span>
+              <div class="auth-input-wrap">
+                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Введите пароль" required>
+                <button type="button" class="auth-eye" data-toggle-pass="login-password" aria-label="Показать пароль">Показать</button>
+              </div>
+            </label>
+            <button type="submit" class="button auth-submit">Войти</button>
+            <div class="auth-demo-row">
+              <button type="button" id="demo-login-btn" class="button ghost auth-demo-btn">Демо-вход</button>
+            </div>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden novalidate>
+            <label class="auth-field">
+              <span>Имя</span>
+              <input type="text" id="reg-name" name="name" autocomplete="name" placeholder="Андрей" required>
+            </label>
+            <label class="auth-field">
+              <span>Логин или e-mail</span>
+              <input type="text" id="reg-identity" name="identity" autocomplete="username" placeholder="investor@tbank.ru" required>
+            </label>
+            <label class="auth-field">
+              <span>Пароль</span>
+              <div class="auth-input-wrap">
+                <input type="password" id="reg-password" name="password" autocomplete="new-password" placeholder="Минимум 6 символов" required>
+                <button type="button" class="auth-eye" data-toggle-pass="reg-password" aria-label="Показать пароль">Показать</button>
+              </div>
+            </label>
+            <label class="auth-field">
+              <span>Повтор пароля</span>
+              <div class="auth-input-wrap">
+                <input type="password" id="reg-password-confirm" name="passwordConfirm" autocomplete="new-password" placeholder="Повторите пароль" required>
+                <button type="button" class="auth-eye" data-toggle-pass="reg-password-confirm" aria-label="Показать пароль">Показать</button>
+              </div>
+            </label>
+            <button type="submit" class="button auth-submit">Создать аккаунт</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <header class="site-header" id="app-header" hidden>
     <div class="shell topbar">
-      <a class="brand" href="#portfolio" aria-label="VIRA, прогноз портфеля">
+      <a class="brand" href="#portfolio" aria-label="VIRA, Санитар портфеля">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>VIRA</span>
       </a>
-      <span class="product-name">Портфельная аналитика</span>
-      <span class="demo-note"><span aria-hidden="true"></span>Учебные данные</span>
-      <button id="open-trailer-btn" type="button" style="display:inline-flex; align-items:center; gap:6px; background:#ffdd2d; color:#1c2024; border:1px solid rgba(0,0,0,0.06); padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; margin-left:12px; transition:opacity .15s ease;">
-        <span aria-hidden="true">▶</span> Видео-трейлер
-      </button>
+      <nav class="main-nav" aria-label="Разделы VIRA">
+        <a href="#portfolio" data-nav="portfolio">Портфель</a>
+        <a href="#assistant" data-nav="assistant">Помощник</a>
+        <a href="#lab" data-nav="lab">Лаборатория</a>
+        <a href="#feed" data-nav="feed">Лента событий</a>
+      </nav>
+      <div class="topbar-right">
+        <button id="mcp-connect-btn" type="button" class="button ghost mcp-btn">
+          <span class="mcp-dot" aria-hidden="true"></span>
+          <span id="mcp-status-label">T-Invest: Демо</span>
+        </button>
+        <div class="user-controls">
+          <span id="user-badge" class="user-badge" hidden></span>
+          <button id="logout-btn" type="button" class="button secondary logout-btn">Выйти</button>
+        </div>
+        <button id="open-trailer-btn" type="button" class="button trailer-btn" title="Видео-трейлер">
+          <span aria-hidden="true">▶</span> Трейлер
+        </button>
+      </div>
     </div>
   </header>
-  <main class="shell" id="main" tabindex="-1"></main>
-  <footer class="shell footer">
-    <span>VIRA</span>
-    <button type="button" onclick="document.getElementById('open-trailer-btn').click()" style="background:none; border:none; color:inherit; font-size:12px; cursor:pointer; opacity:0.8; text-decoration:underline;">🎬 Смотреть видео-демонстрацию (MP4)</button>
+  <main class="shell" id="main" tabindex="-1" hidden></main>
+  <footer class="shell footer" id="app-footer" hidden>
+    <span>VIRA — Санитар портфеля</span>
+    <button type="button" onclick="document.getElementById('open-trailer-btn').click()" style="background:none; border:none; color:inherit; font-size:12px; cursor:pointer; opacity:0.8; text-decoration:underline;">Смотреть видео-демонстрацию (MP4)</button>
   </footer>
   <dialog id="source-dialog" aria-labelledby="source-title"></dialog>
+  <dialog id="mcp-dialog" aria-labelledby="mcp-dialog-title">
+    <h2 id="mcp-dialog-title">Подключение T-Invest MCP</h2>
+    <p class="sub">Введите токен «Только чтение» для загрузки реального или песочного счёта. Выставление ордеров и переводы недоступны.</p>
+    <form id="mcp-form" class="auth-form" style="margin-top:16px">
+      <label class="auth-field">
+        <span>Контур</span>
+        <select id="mcp-env">
+          <option value="sandbox">Песочница (sandbox-invest-public-api.tbank.ru)</option>
+          <option value="prod">Боевой контур (только чтение)</option>
+        </select>
+      </label>
+      <label class="auth-field">
+        <span>Токен T-Invest (Read-Only)</span>
+        <input type="password" id="mcp-token" placeholder="t.xxxxxxxxxxxxxxxxxxxx">
+      </label>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+        <button type="button" class="button secondary" id="mcp-cancel-btn">Закрыть</button>
+        <button type="submit" class="button">Подключить счёт</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Диалог видео-трейлера VIRA -->
   <dialog id="trailer-dialog" aria-label="Видео-трейлер VIRA" style="max-width:840px; width:92%; border:none; border-radius:16px; padding:20px; box-shadow:0 16px 48px rgba(0,0,0,0.28); background:#ffffff; margin:auto;">
@@ -39,7 +156,10 @@
       </div>
       <button id="close-trailer-btn" type="button" style="background:none; border:none; font-size:26px; cursor:pointer; color:#6c7682; line-height:1; padding:0 4px;" aria-label="Закрыть">&times;</button>
     </div>
-    <video id="trailer-video" src="TRAILER_VIRA.mp4" controls preload="metadata" style="width:100%; border-radius:10px; background:#000; max-height:70vh; display:block;"></video>
+    <video id="trailer-video" src="/TRAILER_VIRA.mp4" controls preload="metadata" style="width:100%; border-radius:10px; background:#000; max-height:70vh; display:block;">
+      <source src="/TRAILER_VIRA.mp4" type="video/mp4">
+      <source src="../../TRAILER_VIRA.mp4" type="video/mp4">
+    </video>
     <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; color:#62666e;">
       <span>Демонстрация 3 экранов: прогноз портфеля, карточка актива и сценарное сравнение</span>
       <div style="display:flex; gap:12px;">
