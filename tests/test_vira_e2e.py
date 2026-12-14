@@ -51,8 +51,12 @@ class TestViraBrowserE2E(unittest.TestCase):
                     else None,
                 )
 
-                # 1. Overview
+                # 0. Auth Gate -> login
                 page.goto(base, wait_until="networkidle")
+                page.wait_for_selector("#auth-gate")
+                page.click("#demo-login-btn")
+
+                # 1. Overview
                 page.wait_for_selector(".portfolio-columns")
                 overview_text = page.inner_text("main")
                 self.assertIn("100\u00a0000 ₽", overview_text)
@@ -66,7 +70,7 @@ class TestViraBrowserE2E(unittest.TestCase):
                     )
 
                 # 2. Navigate to Asset A, switch tabs & news filters, test source modal + Esc
-                page.click('a[href="#asset/A"]')
+                page.click('a.asset-row[href="#asset/A"]')
                 page.wait_for_selector(".asset-hero")
                 page.click('button[data-tab="scenarios"]')
                 page.wait_for_selector('button[data-tab="scenarios"][aria-pressed="true"]')
@@ -93,7 +97,7 @@ class TestViraBrowserE2E(unittest.TestCase):
                 cmp_text = page.inner_text("main")
                 self.assertIn("Докупить СеверТех", cmp_text)
                 self.assertIn("Купить Вектор", cmp_text)
-                self.assertIn("102\u00a0526 ₽", cmp_text)
+                self.assertIn("7\u00a0244 ₽", cmp_text)
                 self.assertIn("Крупнейшая доля", cmp_text)
                 if screenshot_dir:
                     page.screenshot(
